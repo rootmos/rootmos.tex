@@ -1,0 +1,34 @@
+\documentclass{rootmos}
+
+\title{Test: enumerations}
+
+\begin{document}
+Here:
+\begin{seriate}
+    \item foo,
+    \item bar and
+        %\begin{seriate}
+            %\item Too deeply nested
+        %\end{seriate}
+    \item baz.
+\end{seriate}
+
+\begin{enumerate}
+    \item One
+    \item Two
+        \begin{enumerate}
+            \item A subitem
+                \begin{enumerate}
+                    \item Yet another level
+                        \begin{enumerate}
+                            \item Yet another another level level
+                                %\begin{enumerate}
+                                    %\item Too deeply nested
+                                %\end{enumerate}
+                        \end{enumerate}
+                \end{enumerate}
+            \item Another subitem
+        \end{enumerate}
+    \item Tree
+\end{enumerate}
+\end{document}

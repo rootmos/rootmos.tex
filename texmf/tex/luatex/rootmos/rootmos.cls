@@ -216,7 +216,7 @@
 \NewDocumentCommand{\qo}{m}{\textquote{\ignorespaces#1\unskip}}
 \NewDocumentCommand{\qi}{m}{\textquote{\ignorespaces#1\unskip}}
 
-\usepackage{enumitem}
+\usepackage[inline]{enumitem}
 \setlist{noitemsep,topsep=0.1\baselineskip}
 
 \iftoggle{@notes}{

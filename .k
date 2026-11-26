@@ -16,7 +16,7 @@ template() {
 
         export QUICK=
 
-        #make clean
+        make clean all
         #make abbrev.draft.pdf
         #make apa.draft.pdf
         #make sections.draft.pdf sections.final.pdf
@@ -25,8 +25,9 @@ template() {
         #make debug.draft.pdf
         #make a4.draft.pdf a4.final.pdf
         #make candy.draft.pdf
+        #make enumerations.draft.pdf enumerations.final.pdf
 
-        ../tools/git-staged-words
+        #../tools/git-staged-words
 
         #../tools/words - <abbrev.tex
         #texhelp -e texcount sandbox.tex

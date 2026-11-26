@@ -55,3 +55,15 @@
         \includegraphics[width=#1\textwidth,keepaspectratio]{#2}%
     \end{figure}%
 }
+
+\setlist[enumerate,1]{label=(\arabic*)}
+\setlist[enumerate,2]{label=(\alph*)}
+\setlist[enumerate,3]{label=(\roman*)}
+\setlist[enumerate,4]{label=(\Alph*)}
+
+\iftoggle{@apa}{
+    \renewlist{seriate}{enumerate*}{1}
+}{
+    \newlist{seriate}{enumerate*}{1}
+}
+\setlist[seriate]{label=(\alph*)}
