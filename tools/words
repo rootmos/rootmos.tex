@@ -49,6 +49,8 @@ cat <<'EOF' >"$TMP/opt"
 
 %macro \todo [ignore]
 %macro \todoi [ignore]
+
+%envir indraft [] ignore
 EOF
 
 # TODO abbreviations

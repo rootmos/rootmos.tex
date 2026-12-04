@@ -67,3 +67,5 @@
     \newlist{seriate}{enumerate*}{1}
 }
 \setlist[seriate]{label=(\alph*)}
+
+\NewDocumentEnvironment{indraft}{s +b}{\IfBooleanTF{#1}{}{\ifdraft{#2}{}}}{}
