@@ -43,7 +43,7 @@ $(AUX)/%.wc: %
 $(AUX)/%.build-info.lua: %
 	$(TOOLS)/build-info -l -o $@
 
-export BINDER ?= $(AUX)/binder
+export BINDER = $(AUX)/binder
 .PHONY: binder
 binder: $(patsubst %.bib.json,$(BINDER)/%/binder.lua,$(wildcard *.bib.json))
 .PRECIOUS: $(BINDER)/%/binder.lua
