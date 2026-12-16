@@ -30,6 +30,11 @@ function M.parse(str)
         end
         i = j
 
+        _, j = str:find("^{[^}]+}", i)
+        if j ~= nil then
+            return str:sub(i+1,j-1), j + 1
+        end
+
         _, j = str:find("^%d+", i)
         if j == nil then
             return nil, i
@@ -78,9 +83,10 @@ function M.parse(str)
 end
 
 local function render_value(v)
-    if type(v) == "number" then
+    local t = type(v)
+    if t == "number" or t == "string" then
         return v, false
-    elseif type(v) == "table" then
+    elseif t == "table" then
         return v[1] .. "-" .. v[2], true
     else
         error(string.format("unable to render value: %s", v))
