@@ -10,7 +10,8 @@ local M = {
     },
     delims = {
         between_fields = "\\addcomma\\addspace",
-        after_prenote = "\\addcomma",
+        after_prenote = nil,
+        --after_prenote = "\\addcomma",
     }
 }
 
@@ -109,7 +110,7 @@ function M.citloc(s)
         r = r .. fs.tail
     end
 
-    return r
+    return r .. "{}"
 end
 
 function M.setup_notes_commands()
@@ -119,7 +120,12 @@ function M.setup_notes_commands()
         local n = lparse.scan("m")
         n = M.citloc(n)
         if n ~= "" then
-            tex.print(n, M.delims.after_prenote)
+            local a = M.delims.after_prenote
+            if a ~= nil and a ~= "" then
+                tex.print(n, a)
+            else
+                tex.print(n)
+            end
         end
     end)
 

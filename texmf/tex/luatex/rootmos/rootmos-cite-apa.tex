@@ -1,7 +1,23 @@
 \DeclareFieldFormat{prenote}{\IfBlankTF{#1}{}{\protect\prenote{#1}}}
 \DeclareFieldFormat{postnote}{\IfBlankTF{#1}{}{\protect\postnote{#1}}}
 
+
+% NB this might "violate" APA 8.11, but it is what I expect, use \ac below instead if one want compliance
 \NewDocumentCommand{\pc}{o o m}{%
+    \mkbibparens{%
+        \IfNoValueTF{#1}{%
+            \textcite{#3}%
+        }{%
+            \IfNoValueTF{#2}{%
+                \textcite[][#1]{#3}%
+            }{%
+                \textcite[#1][#2]{#3}%
+            }%
+        }%
+    }%
+}
+
+\NewDocumentCommand{\ac}{o o m}{%
     \IfNoValueTF{#1}{%
         \parencite{#3}%
     }{%
@@ -13,14 +29,28 @@
     }%
 }
 
-\NewDocumentCommand{\tc}{o o m}{%
-    \IfNoValueTF{#1}{%
-        \textcite{#3}%
-    }{%
-        \IfNoValueTF{#2}{%
-            \textcite[][#1]{#3}%
+\NewDocumentCommand{\yc}{o o m}{%
+    \mkbibparens{%
+        \IfNoValueTF{#1}{%
+            \citeyear{#3}%
         }{%
-            \textcite[#1][#2]{#3}%
+            \IfNoValueTF{#2}{%
+                \citeyear[][#1]{#3}%
+            }{%
+                \citeyear[#1][#2]{#3}%
+            }%
+        }%
+    }%
+}
+
+\NewDocumentCommand{\tc}{s o o m}{%
+    \IfNoValueTF{#2}{%
+        \textcite{#4}%
+    }{%
+        \IfNoValueTF{#3}{%
+            \textcite[][#2]{#4}%
+        }{%
+            \textcite[#2][#3]{#4}%
         }%
     }%
 }

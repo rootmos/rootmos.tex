@@ -169,13 +169,13 @@ end
 local swedish = M:style("swedish")
 swedish:insert("ang", "angående", "ang.")
 swedish:insert("bla", ambiguous, "bl.a.", "bla")
-swedish:insert("dvs", "det vill säga", "d.v.s.")
+swedish:insert("dvs", "det vill säga", "d.v.s.", "dvs")
 swedish:insert("etc", "etcetera", "etc.", "etc")
 swedish:insert("ev", ambiguous, "ev.", "ev")
-swedish:insert("from", "från och med", "fr.o.m.")
-swedish:insert("fd", "före detta", "f.d.")
-swedish:insert("forts", "fortsättning", "forts.")
-swedish:insert("fö", "för övrigt", "f.ö.")
+swedish:insert("from", "från och med", "fr.o.m.", "from")
+swedish:insert("fd", "före detta", "f.d.", "fd")
+swedish:insert("forts", "fortsättning", "forts.", "forts")
+swedish:insert("fö", "för övrigt", "f.ö.", "fö")
 swedish:insert("iaf", "i alla fall", nil, "iaf")
 swedish:insert("jfm", "jämför med", "jfr. med", "jfr. m.", "jfm")
 swedish:insert("jfr", "jämför", "jfr")
@@ -194,13 +194,21 @@ swedish:insert("tom", "till och med", "t.o.m.", "tom")
 
 local english = M:style("english")
 english:insert("eg", "for example", "e.g.", "eg")
+english:insert("eo", "either/or", nil, "e/o")
+english:insert("etal", ambiguous, "et al.", "et al")
 english:insert("etc", "etcetera", "etc.", "etc")
 english:insert("ie", "that is", "i.e.", "ie")
 english:insert("w", "with", nil, "w/")
 english:insert("wo", "without", nil, "w/o")
-english:insert("eo", "either/or", nil, "e/o")
+
+-- https://en.wiktionary.org/wiki/viz.#English
+english:insert("viz", nil, "viz.", "viz") -- videlicet: namely, to wit, that is to say, specifically, as an illustration
+-- https://en.wiktionary.org/wiki/cf.#English
+english:insert("cf", ambiguous, "cf.", "cf") -- confer: compare to; compare with
 
 local fancy = M:style("fancy")
 fancy:insert("etc", "etcetera", "\\&c.", "\\&c")
+fancy:insert("mfl", ambiguous, "\\&al.", "\\&al")
+fancy:insert("etal", ambiguous, "\\&al.", "\\&al")
 
 return M

@@ -16,9 +16,9 @@ template() {
 
         export QUICK=
 
-        make clean all
-        #make abbrev.draft.pdf
-        #make apa.draft.pdf
+        #make clean all
+        make abbrev.draft.pdf
+        make apa.draft.pdf
         #make sections.draft.pdf sections.final.pdf
         #make tlp.draft.pdf
         #make quote.draft.pdf quote.final.pdf
