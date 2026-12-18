@@ -18,7 +18,7 @@ template() {
 
         #make clean all
         #make abbrev.draft.pdf
-        make apa.draft.pdf
+        #make apa.draft.pdf
         #make sections.draft.pdf sections.final.pdf
         #make tlp.draft.pdf
         #make quote.draft.pdf quote.final.pdf
@@ -26,6 +26,10 @@ template() {
         #make a4.draft.pdf a4.final.pdf
         #make candy.draft.pdf
         #make enumerations.draft.pdf enumerations.final.pdf
+
+        #make todo.draft.pdf todo.final.pdf
+        #make todo.final.pdf
+        ../tools/words - <todo.tex
 
         #../tools/git-staged-words
 

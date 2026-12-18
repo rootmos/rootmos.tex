@@ -6,6 +6,8 @@
 \DeclareMathSymbol\Leadsto {\mathrel}{wasy}{"3B}
 \renewcommand{\leadsto}{\unskip\ \ensuremath{\Leadsto}\xspace}
 
+\NewDocumentCommand{\ul}{+m}{\underline{#1}}
+
 \usepackage{xcolor,luacolor,lua-ul}
 \LuaULSetHighLightColor{lime}
 \NewDocumentCommand{\hl}{o +m}{\highLight[#1]{#2}}

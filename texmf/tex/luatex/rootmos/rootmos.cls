@@ -172,11 +172,11 @@
 \NewDocumentCommand{\todof}{O{} m}{%
     \todo[inline,noinlinepar,size=normalsize,#1,inlinewidth=\textwidth-1.7em]{#2}% TODO
 }
-\NewDocumentCommand{\todoi}{O{} m}{%
-    \ifhmode\hfill\break\fi%
-    \todo[inline,noinlinepar,size=normalsize,#1]{#2}%
-    \ifhmode\vspace{-\parskip}\par\noindent\fi\ignorespaces%
-}
+%\NewDocumentCommand{\todoi}{O{} m}{%
+    %\ifhmode\hfill\break\fi%
+    %\todo[inline,noinlinepar,size=normalsize,#1]{#2}%
+    %\ifhmode\vspace{-\parskip}\par\noindent\fi\ignorespaces%
+%}
 
 \iftoggle{@apacite}{%
   \usepackage[style=apa,backend=biber,useprefix=true]{biblatex}
