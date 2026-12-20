@@ -2,42 +2,17 @@
 
 \title{TODO}
 
-\tracingpatches
-\makeatletter
-
-\newcommand{\@todonotes@highLightInlineNote}[1]{%
-    \highLight[pink]{%
-        \highLight[purple]{\,!\,}\,#1\unskip%
-    }%
-}
-
-\xpatchcmd{\@todo}{\@todonotes@drawInlineNote}{%
-    \@todonotes@highLightInlineNote{\@todonotes@text}%
-}{}{}
-\xshowcmd{\@todo}
-
-\NewDocumentCommand{\todoi}{m o}{{%
-    \if@todonotes@disabled%
-        {#1}%
-    \else%
-        \IfNoValueTF{#2}{%
-            {\@todo[inline,noinlinepar]{#1}}%
-        }{%
-            \@todonotes@highLightInlineNote{#1}%
-            \@todo{#2}%
-        }%
-    \fi%
-}}
-\makeatother
-
 \begin{document}
 
-A vague statement.\todo{Needs to be more precise.}
+A \ul{vague} statement.\todo{Needs to be more precise.}
+\st{Redacted statement only in the draft!}
 
 An even \todoi{vaguer statement} about foo.
 
-An yet evener \todoi{vaguerer statement}[Do something about this!] about foo.
+\nb{A noteworthy statement} about foo.
 
-\todoi{A vmode test?}
+A yet \nb{evener} \todoi{vaguerer statement}[Do something about this!] about foo.
+
+\todoi{A vmode todo}
 
 \end{document}

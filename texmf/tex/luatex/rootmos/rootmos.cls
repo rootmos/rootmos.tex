@@ -168,15 +168,8 @@
 
 \usepackage{verbatim}
 
-\usepackage[\jobtype,obeyDraft,textsize=tiny,\iftoggle{@swedish}{swedish}{english},tickmarkheight=1mm]{todonotes}
-\NewDocumentCommand{\todof}{O{} m}{%
-    \todo[inline,noinlinepar,size=normalsize,#1,inlinewidth=\textwidth-1.7em]{#2}% TODO
-}
-%\NewDocumentCommand{\todoi}{O{} m}{%
-    %\ifhmode\hfill\break\fi%
-    %\todo[inline,noinlinepar,size=normalsize,#1]{#2}%
-    %\ifhmode\vspace{-\parskip}\par\noindent\fi\ignorespaces%
-%}
+\usepackage{xspace}
+\usepackage{xpatch}
 
 \iftoggle{@apacite}{%
   \usepackage[style=apa,backend=biber,useprefix=true]{biblatex}
@@ -191,7 +184,6 @@
 \input{rootmos-skeleton.tex}
 
 % https://tex.stackexchange.com/a/588446
-\usepackage{xpatch}
 \xpretobibmacro{doi+url}{\printfield{isbn}}{}{}
 
 % TODO biblatex urlstyle?
@@ -276,6 +268,7 @@
   \setcounter{footnote}{0}%
 }
 
+\input{rootmos-todo.tex}
 \input{rootmos-candy.tex}
 
 \AtEndDocument{%

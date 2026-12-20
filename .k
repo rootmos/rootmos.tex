@@ -27,9 +27,8 @@ template() {
         #make candy.draft.pdf
         #make enumerations.draft.pdf enumerations.final.pdf
 
-        #make todo.draft.pdf todo.final.pdf
-        #make todo.final.pdf
-        ../tools/words - <todo.tex
+        make todo.draft.pdf todo.final.pdf
+        #../tools/words - <todo.tex
 
         #../tools/git-staged-words
 

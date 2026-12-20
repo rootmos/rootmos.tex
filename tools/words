@@ -50,6 +50,8 @@ cat <<'EOF' >"$TMP/opt"
 %macro \todo [ignore]
 %macro \todoi [text,option:ignore]
 
+%macro \st [ignore]
+
 %envir indraft [] ignore
 EOF
 
