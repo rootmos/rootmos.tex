@@ -1,17 +1,15 @@
 \usepackage{cancel}
-\usepackage{xspace}
+
+\NewDocumentCommand{\Figure}{O{1.0} m}{%
+    \begin{figure}%
+        \includegraphics[width=#1\textwidth,keepaspectratio]{#2}%
+    \end{figure}%
+}
 
 % TODO has to be a way to directly insert the character
 \usepackage{wasysym}
 \DeclareMathSymbol\Leadsto {\mathrel}{wasy}{"3B}
 \renewcommand{\leadsto}{\unskip\ \ensuremath{\Leadsto}\xspace}
-
-\usepackage{xcolor,luacolor,lua-ul}
-\LuaULSetHighLightColor{lime}
-\NewDocumentCommand{\hl}{o +m}{\highLight[#1]{#2}}
-
-\NewDocumentCommand{\NB}{}{\ensuremath{\large\APLcomment}}
-\NewDocumentCommand{\nb}{+m}{\highLight[pink]{\highLight[purple]{\,\NB\,}\xspace#1\unskip}}
 
 %% Set up abbreviations
 \usepackage{xpunctuate}
@@ -41,21 +39,6 @@
     \directlua{require("rootmos-abbrev").level = 0}
 }{}
 
-% https://tex.stackexchange.com/a/313337
-\newlist{todolist}{itemize}{2}
-\setlist[todolist]{label=$\square$}
-\usepackage{pifont}
-\newcommand{\cmark}{\ding{51}}%
-\newcommand{\xmark}{\ding{55}}%
-\newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\cmark}}\hspace{-2.5pt}}
-\newcommand{\wontfix}{\rlap{$\square$}{\large\hspace{1pt}\xmark}}
-
-\NewDocumentCommand{\Figure}{O{1.0} m}{%
-    \begin{figure}%
-        \includegraphics[width=#1\textwidth,keepaspectratio]{#2}%
-    \end{figure}%
-}
-
 \setlist[enumerate,1]{label=(\arabic*)}
 \setlist[enumerate,2]{label=(\alph*)}
 \setlist[enumerate,3]{label=(\roman*)}
@@ -69,4 +52,4 @@
 \setlist[seriate]{label=(\alph*)}
 
 \NewDocumentEnvironment{indraft}{s +b}{\IfBooleanTF{#1}{}{\ifdraft{#2}{}}}{}
-% TODO \NewDocumentEnvironment{infinal}
+\NewDocumentEnvironment{infinal}{s +b}{\IfBooleanTF{#1}{#2}{\ifdraft{}{#2}}}{}

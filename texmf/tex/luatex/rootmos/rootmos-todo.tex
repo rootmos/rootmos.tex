@@ -1,0 +1,49 @@
+\usepackage[\jobtype,obeyDraft,textsize=tiny,\iftoggle{@swedish}{swedish}{english},tickmarkheight=1mm]{todonotes}
+
+% https://tex.stackexchange.com/a/313337
+\newlist{todolist}{itemize}{2}
+\setlist[todolist]{label=$\square$}
+\usepackage{pifont}
+\newcommand{\cmark}{\ding{51}}%
+\newcommand{\xmark}{\ding{55}}%
+\newcommand{\done}{\rlap{$\square$}{\raisebox{2pt}{\large\hspace{1pt}\cmark}}\hspace{-2.5pt}}
+\newcommand{\wontfix}{\rlap{$\square$}{\large\hspace{1pt}\xmark}}
+
+\usepackage{xcolor,luacolor,lua-ul}
+\LuaULSetHighLightColor{lime}
+\NewDocumentCommand{\hl}{o +m}{\ifdraft{\highLight[#1]{#2}}{#2}}
+
+\NewDocumentCommand{\st}{+m}{\ifdraft{\strikeThrough{#1}}{}}
+\NewDocumentCommand{\ul}{+m}{\ifdraft{\underLine{#1}}{{#1}}}
+
+\NewDocumentCommand{\NB}{}{{\large\ensuremath{\APLcomment}}}
+\NewDocumentCommand{\nb}{+m}{%
+    \ifdraft{%
+        \highLight[yellow]{\highLight[orange]{\,\NB\,}\xspace#1\unskip}%
+    }{{#1}}%
+}
+
+\NewDocumentCommand{\@rootmos@highLightInlineNote}{+m}{%
+    \highLight[pink]{%
+        \highLight[purple]{\,{\small‽}\,}\,#1\unskip%
+    }%
+}
+
+%\tracingpatches
+\xpatchcmd{\@todo}{\@todonotes@drawInlineNote}{%
+    \@rootmos@highLightInlineNote{\@todonotes@text}%
+}{}{}
+%\xshowcmd{\@todo}
+
+\NewDocumentCommand{\todoi}{m o}{{%
+    \if@todonotes@disabled%
+        {#1}%
+    \else%
+        \IfNoValueTF{#2}{%
+            {\@todo[inline,noinlinepar]{#1}}%
+        }{%
+            \@rootmos@highLightInlineNote{#1}%
+            \@todo{#2}%
+        }%
+    \fi%
+}}

@@ -19,7 +19,7 @@ all: $(foreach doc, $(DOCUMENTS), $(foreach type, draft final, $(doc).$(type).pd
 MAKEFILE_DIR := $(shell dirname $(realpath $(lastword $(MAKEFILE_LIST))))
 TOOLS = $(MAKEFILE_DIR)/tools
 LATEXMKRC = $(MAKEFILE_DIR)/latexmkrc
-LATEXMK = $(TEXHELP) -m -- -r $(LATEXMKRC) -pdflua -auxdir=$(AUX) -outdir=$(OUTDIR)
+LATEXMK = $(TEXHELP) -m -- -r $(LATEXMKRC) -pdflua -auxdir=$(AUX) -outdir=$(OUTDIR) -gt
 
 QUICK ?= 1
 ifeq ($(QUICK),1)
