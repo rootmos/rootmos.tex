@@ -11,12 +11,12 @@
 
 \usepackage{xcolor,luacolor,lua-ul}
 \LuaULSetHighLightColor{lime}
-\NewDocumentCommand{\hl}{o +m}{\highLight[#1]{#2}}
+\NewDocumentCommand{\hl}{o +m}{\ifdraft{\highLight[#1]{#2}}{#2}}
 
 \NewDocumentCommand{\st}{+m}{\ifdraft{\strikeThrough{#1}}{}}
 \NewDocumentCommand{\ul}{+m}{\ifdraft{\underLine{#1}}{{#1}}}
 
-\NewDocumentCommand{\NB}{}{\ensuremath{\large\APLcomment}}
+\NewDocumentCommand{\NB}{}{{\large\ensuremath{\APLcomment}}}
 \NewDocumentCommand{\nb}{+m}{%
     \ifdraft{%
         \highLight[yellow]{\highLight[orange]{\,\NB\,}\xspace#1\unskip}%
