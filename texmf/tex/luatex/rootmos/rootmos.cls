@@ -118,15 +118,15 @@
 
 \iftoggle{@mdu}{%
   \ifdraft{% draft
-    \LoadClass[a4paper,doc,draft]{apa7}
+    \LoadClass[a4paper,doc,draft,nofontenc]{apa7}
     \setcounter{secnumdepth}{3}
   }{% final
-    \LoadClass[a4paper,stu,final]{apa7}
+    \LoadClass[a4paper,stu,final,nofontenc]{apa7}
     \renewcommand{\baselinestretch}{1.5}
   }%
 }{% not @mdu
   \iftoggle{@apa}{% @apa
-    \LoadClass[a4paper,doc,\jobtype]{apa7}
+    \LoadClass[a4paper,doc,\jobtype,nofontenc]{apa7}
   }{% not @apa
     \LoadClass[a4paper,11pt,\jobtype]{article}
   }
