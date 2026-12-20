@@ -19,13 +19,13 @@
 \NewDocumentCommand{\NB}{}{{\large\ensuremath{\APLcomment}}}
 \NewDocumentCommand{\nb}{+m}{%
     \ifdraft{%
-        \highLight[yellow]{\highLight[orange]{\,\NB\,}\xspace#1\unskip}%
+        \highLight[yellow]{\highLight[orange]{\,{\color{white}\NB}\,}\,#1\unskip}%
     }{{#1}}%
 }
 
 \NewDocumentCommand{\@rootmos@highLightInlineNote}{+m}{%
     \highLight[pink]{%
-        \highLight[purple]{\,{\small‽}\,}\,#1\unskip%
+        \highLight[purple]{\,{\color{white}\raisebox{-1pt}{‽}}\,}\,#1\unskip%
     }%
 }
 
