@@ -13,6 +13,14 @@ WORDS = os.path.join(SCRIPT_DIR, "words")
 GIT = shutil.which("git")
 assert GIT is not None
 
+def parse_sub(s):
+    return None if s == "N..." else s
+def parse_object(s):
+    return None if s == "0"*40 else s
+def parse_XY(s) -> tuple[str | None, str | None]:
+    assert len(s) == 2
+    return (None if s[0] == "." else s[0], None if s[1] == "." else s[1])
+
 # https://git.sr.ht/~rootmos/git-hack/tree/fb654787b38dd34500a45a448248e137b90b9561/item/status.py
 Ordinary = namedtuple("Ordinary", [ "X", "Y", "sub", "mH", "mI", "mW", "hH", "hI", "path" ])
 Rename = namedtuple("Rename", [ "X", "Y", "sub", "mH", "mI", "mW", "hH", "hI", "score", "path", "origPath" ])
@@ -37,14 +45,6 @@ def parse(bs: str) -> Generator[Ordinary | Rename | Untracked | Ignored]:
             if c == sep:
                 return s
             s += c
-
-    def parse_sub(s):
-        return None if s == "N..." else s
-    def parse_object(s):
-        return None if s == "0000000000000000000000000000000000000000" else s
-    def parse_XY(s) -> tuple[str | None, str | None]:
-        assert len(s) == 2
-        return (None if s[0] == "." else s[0], None if s[1] == "." else s[1])
 
     while i < N:
         match bs[i]:
