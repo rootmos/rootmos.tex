@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+
+import os
+import shutil
+import subprocess
+import sys
+from collections import namedtuple
+from typing import Generator
+
+SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
+WORDS = os.path.join(SCRIPT_DIR, "words")
+
+GIT = shutil.which("git")
+assert GIT is not None
+
+def parse_mode(s):
+    return None if s == "0"*6 else s
+def parse_object(s):
+    return None if s == "0"*40 else s
+
+File = namedtuple("File", [ "mS", "mD", "hS", "hD", "status", "score", "src", "dst" ])
+
+def parse(bs: str) -> Generator[File]:
+    i = 0
+    N = len(bs)
+
+    def skip(sep="\0"):
+        nonlocal i
+        while bs[i] != sep:
+            i += 1
+        i += 1
+
+    def until(sep=" "):
+        nonlocal i
+        s = ""
+        while True:
+            c = bs[i]
+            i += 1
+            if c == sep:
+                return s
+            s += c
+
+    while i < N:
+        assert bs[i] == ':'
+        i += 1
+        mS = parse_mode(until())
+        mD = parse_mode(until())
+        hS = parse_object(until())
+        hD = parse_object(until())
+
+        status = until('\0')
+
+        score = None
+        if len(status) > 1:
+            score = int(status[1:])
+        status = status[0]
+
+        src = until('\0')
+
+        dst = None
+        match status:
+            case "C" | "R":
+                dst = until('\0')
+
+        yield File(
+            mS = mS,
+            mD = mD,
+            hS = hS,
+            hD = hD,
+            status = status,
+            score = score,
+            src = src,
+            dst = dst,
+        )
+
+def blob(blobid: str) -> str:
+    cmdline = [GIT, "cat-file", "blob", blobid]
+    return subprocess.check_output(cmdline, text=True)
+
+def words(bs: str) -> int:
+    cmdline = [WORDS, "-fstrict"]
+    raw = subprocess.check_output(cmdline, input=bs, text=True)
+    return int(raw)
+
+def main():
+    cmdline = [GIT, "diff-tree", "--no-commit-id", "-r", "-z"] + sys.argv[1:]
+    raw = subprocess.check_output(cmdline, text=True)
+
+    for r in parse(raw):
+        if r.dst is not None and not r.dst.endswith(".tex"):
+            continue
+        elif not r.src.endswith(".tex"):
+            continue
+
+        a = 0 if r.hS is None else words(blob(r.hS))
+        b = 0 if r.hD is None else words(blob(r.hD))
+        if r.dst:
+            msg = f"{r.src} -> {r.dst}: "
+        else:
+            msg = f"{r.src}: "
+
+        diff = b - a
+        if a == 0 or b == 0:
+            msg += f"{diff:+}"
+        else:
+            msg += f"{b} ({diff:+})"
+        print(msg)
+
+if __name__ == "__main__":
+    main()
