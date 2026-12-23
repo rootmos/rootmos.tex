@@ -1,0 +1,65 @@
+#!/usr/bin/env python3
+
+import shutil
+import subprocess
+from collections import namedtuple
+from typing import Generator
+
+GIT = shutil.which("git")
+assert GIT is not None
+
+def parse_object(s):
+    return None if s == "0000000000000000000000000000000000000000" else s
+
+Modification = namedtuple("Modification", [ "mS", "mD", "hS", "hD", "path" ])
+
+def parse(bs: str) -> Generator[Modification]:
+    i = 0
+    N = len(bs)
+
+    def skip(sep="\0"):
+        nonlocal i
+        while bs[i] != sep:
+            i += 1
+        i += 1
+
+    def until(sep=" "):
+        nonlocal i
+        s = ""
+        while True:
+            c = bs[i]
+            i += 1
+            if c == sep:
+                return s
+            s += c
+
+    while i < N:
+        assert bs[i] == ':'
+        i += 1
+        mS = until()
+        mD = until()
+        hS = parse_object(until())
+        hD = parse_object(until())
+
+        match until('\0'):
+            case "M":
+                yield Modification(
+                    mS = mS,
+                    mD = mD,
+                    hS = hS,
+                    hD = hD,
+                    path = until('\0'),
+                )
+            case m:
+                raise NotImplementedError("mode: " + m)
+
+def main():
+    revid = "0f4fe67b71744c1684109e0d6785365a668f64e6"
+    cmdline = [GIT, "diff-tree", "--no-commit-id", "-r", "-z", revid]
+    raw = subprocess.check_output(cmdline, text=True)
+
+    for r in parse(raw):
+        print(r)
+
+if __name__ == "__main__":
+    main()
