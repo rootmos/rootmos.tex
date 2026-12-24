@@ -61,7 +61,7 @@ set +e
 "$TEXHELP" -e texcount \
     -opt="$TMP/opt" \
     -template='return {text={1},other={3}}' \
-    "$INPUT" 1>"$TMP/words.lua" 2>"$TMP/stderr"
+    "$INPUT" 1>"$TMP/words.raw" 2>"$TMP/stderr"
 EC=$?
 set -e
 
@@ -73,6 +73,8 @@ else
         | grep -v "^Possible precedence problem between" \
         | cat 1>&2 || true
 fi
+
+grep -v "^!!!" <"$TMP/words.raw" >"$TMP/words.lua"
 
 _lua() {
     lua - "$TMP/words.lua" <<EOF

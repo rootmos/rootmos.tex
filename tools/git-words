@@ -21,7 +21,7 @@ try:
 except ImportError:
     has_argcomplete = False
 
-whoami = "working-title"
+whoami = "git-words"
 def env(var, default=None):
     return os.environ.get("WORKING_TITLE_" + var, default)
 logger = logging.getLogger(whoami)
@@ -67,9 +67,11 @@ def main_parser() -> argparse.ArgumentParser:
     description = "git-words diff counter"
     parser = argparse.ArgumentParser(description=description, formatter_class=argparse.ArgumentDefaultsHelpFormatter)
 
-    parser.add_argument("-s", "--strict", action="store_true")
+    parser.add_argument("-S", "--strict", action="store_true")
 
-    parser.add_argument("from", default="HEAD", nargs="?")
+    parser.add_argument("-s", "--since")
+
+    parser.add_argument("from", nargs="?")
     parser.add_argument("to", nargs="?")
     parser.add_argument("path", nargs="*")
 
@@ -137,18 +139,61 @@ def parse(bs: str) -> Generator[File]:
 
 def blob(blobid: str) -> str:
     cmdline = [GIT, "cat-file", "blob", blobid]
+    logger.debug("running: %s", cmdline)
     return subprocess.check_output(cmdline, text=True)
 
 def words(bs: str, strict=False) -> int:
     cmdline = [WORDS, "-f" + ("strict" if strict else "sum")]
+    logger.debug("running: %s", cmdline)
     raw = subprocess.check_output(cmdline, input=bs, text=True)
     return int(raw)
 
+def mangle_datetime(raw: str) -> str:
+    exe = shutil.which("human-datetime")
+    if exe is None:
+        return raw
+    cmdline = [ exe, raw ]
+    logger.debug("running: %s", cmdline)
+    return subprocess.check_output(cmdline, text=True).splitlines()[0]
+
+def git_rev_by_date(after: str, anchor: str = "HEAD") -> str | None:
+    cmdline = [ GIT, "rev-list",  "--max-count-oldest=1", "--after=" + after, anchor ]
+    logger.debug("running: %s", cmdline)
+    match subprocess.check_output(cmdline, text=True).splitlines():
+        case []:
+            return None
+        case [r]:
+            return r
+        case x:
+            raise RuntimeError("unexpected", x)
+
 def main(args):
     cmdline = [GIT, "diff-tree", "--no-commit-id", "-r", "-z"]
-    cmdline += [ vars(args)["from"] ]
-    if args.to:
-        cmdline += [ args.to ]
+
+    since = None
+    if args.since is not None:
+        since = mangle_datetime(args.since)
+
+    match (vars(args).get("from"), args.to, since):
+        case (None, None, None):
+            f = "HEAD^"
+            t = "HEAD"
+        case (str(f), None, None):
+            t = f
+            f = f + "^"
+        case (None, None, str(s)):
+            r = git_rev_by_date(s)
+            assert r is not None
+            f = r + "^"
+            t = "HEAD"
+        case (str(f), str(t), None):
+            pass
+        case x:
+            raise NotImplementedError(x)
+
+    logger.info("range: %s -> %s", f, t)
+
+    cmdline += [ f, t ]
     cmdline += args.path
 
     raw = subprocess.check_output(cmdline, text=True)
