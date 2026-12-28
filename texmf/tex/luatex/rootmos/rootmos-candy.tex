@@ -39,17 +39,20 @@
     \directlua{require("rootmos-abbrev").level = 0}
 }{}
 
-\setlist[enumerate,1]{label=(\arabic*)}
-\setlist[enumerate,2]{label=(\alph*)}
-\setlist[enumerate,3]{label=(\roman*)}
-\setlist[enumerate,4]{label=(\Alph*)}
+\iftoggle{@beamer}{}{
+    \setlist[enumerate,1]{label=(\arabic*)}
+    \setlist[enumerate,2]{label=(\alph*)}
+    \setlist[enumerate,3]{label=(\roman*)}
+    \setlist[enumerate,4]{label=(\Alph*)}
 
-\iftoggle{@apa}{
-    \renewlist{seriate}{enumerate*}{1}
-}{
-    \newlist{seriate}{enumerate*}{1}
+    \iftoggle{@apa}{
+        \renewlist{seriate}{enumerate*}{1}
+    }{
+        \newlist{seriate}{enumerate*}{1}
+    }
+
+    \setlist[seriate]{label=(\alph*)}
 }
-\setlist[seriate]{label=(\alph*)}
 
 \NewDocumentEnvironment{indraft}{s +b}{\IfBooleanTF{#1}{}{\ifdraft{#2}{}}}{}
 \NewDocumentEnvironment{infinal}{s +b}{\IfBooleanTF{#1}{#2}{\ifdraft{}{#2}}}{}

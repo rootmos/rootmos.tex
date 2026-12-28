@@ -63,6 +63,11 @@
   \toggletrue{@mdu}
 }
 
+\newtoggle{@beamer}
+\DeclareOption{beamer}{%
+  \toggletrue{@beamer}
+}
+
 \DeclareOption{notoc}{%
   \togglefalse{@toc}
 }
@@ -116,6 +121,9 @@
   \@NoIndentFirst{}%
 }
 
+\iftoggle{@beamer}{
+    \LoadClass{beamer}
+}{ % not @beamer
 \iftoggle{@mdu}{%
   \ifdraft{% draft
     \LoadClass[a4paper,doc,draft,nofontenc]{apa7}
@@ -130,10 +138,12 @@
   }{% not @apa
     \LoadClass[a4paper,11pt,\jobtype]{article}
   }
-}
+}}
 
-\RequirePackage{geometry}
-\geometry{a4paper}
+\iftoggle{@beamer}{}{
+  \RequirePackage{geometry}
+  \geometry{a4paper}
+}
 
 \newlength{\nomargin}
 \setlength{\nomargin}{7mm}
@@ -144,7 +154,9 @@
     \geometry{margin=\nomargin}
   }
 }{
-  \geometry{margin=20mm}
+  \iftoggle{@beamer}{}{
+    \geometry{margin=20mm}
+  }
 }
 
 \iftoggle{@debuglayout}{%
@@ -208,8 +220,10 @@
 \NewDocumentCommand{\qo}{m}{\textquote{\ignorespaces#1\unskip}}
 \NewDocumentCommand{\qi}{m}{\textquote{\ignorespaces#1\unskip}}
 
-\usepackage[inline]{enumitem}
-\setlist{noitemsep,topsep=0.1\baselineskip}
+\iftoggle{@beamer}{}{
+  \usepackage[inline]{enumitem}
+  \setlist{noitemsep,topsep=0.1\baselineskip}
+}
 
 \iftoggle{@notes}{
   \setlength{\parindent}{0pt}
